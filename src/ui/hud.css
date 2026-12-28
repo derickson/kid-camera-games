@@ -1,0 +1,389 @@
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080f;
+  overscroll-behavior: none;
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#app {
+  position: fixed;
+  inset: 0;
+}
+#stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#hud {
+  --accent: #e8492b;
+  --yellow: #ffd21f;
+  /* vmin keeps type legible in both orientations. */
+  --u: 1vmin;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #fff;
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+#hud * {
+  box-sizing: border-box;
+}
+
+#hud .place {
+  position: absolute;
+  top: calc(3.5 * var(--u));
+  left: calc(4 * var(--u));
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+#hud .place .en {
+  font-size: calc(5.4 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+#hud .place .rule {
+  height: max(2px, calc(0.35 * var(--u)));
+  width: calc(26 * var(--u));
+  margin: calc(0.7 * var(--u)) 0;
+  background: linear-gradient(90deg, var(--accent) 78%, transparent);
+}
+#hud .place .es {
+  font-size: calc(3.6 * var(--u));
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+#hud .title {
+  position: absolute;
+  top: calc(3.5 * var(--u));
+  right: calc(4 * var(--u));
+  text-align: right;
+  color: var(--yellow);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+#hud .title .main {
+  font-family: 'Avenir Next Condensed', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  font-size: calc(7 * var(--u));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+}
+#hud .title .sub {
+  margin-top: calc(0.8 * var(--u));
+  font-size: calc(2.3 * var(--u));
+  letter-spacing: 0.22em;
+  color: #fff;
+}
+
+/* Prompts live above the astronaut's helmet. */
+#hud .prompt {
+  position: absolute;
+  top: calc(2.6 * var(--u));
+  left: calc(42 * var(--u));
+  right: calc(34 * var(--u));
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#hud .prompt.show {
+  opacity: 1;
+}
+#hud .prompt .card {
+  text-align: center;
+  padding: calc(1.4 * var(--u)) calc(3.6 * var(--u));
+  background: rgba(8, 10, 24, 0.66);
+  border-radius: calc(3.4 * var(--u));
+  border-bottom: max(3px, calc(0.55 * var(--u))) solid var(--yellow);
+  text-wrap: balance;
+}
+#hud .prompt .card.pop {
+  animation: hud-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+#hud .prompt .en {
+  font-size: calc(5 * var(--u));
+  font-weight: 800;
+}
+#hud .prompt .es {
+  margin-top: calc(0.4 * var(--u));
+  font-size: calc(3.3 * var(--u));
+  color: var(--yellow);
+}
+#hud[data-phase='celebrate'] .prompt .en {
+  font-size: calc(5.4 * var(--u));
+}
+#hud[data-phase='celebrate'] .prompt .es {
+  font-size: calc(3.8 * var(--u));
+}
+
+/* Attract: the invitation sits mid-screen because nobody is there to cover. */
+#hud[data-phase='attract'] .prompt {
+  top: 30%;
+  left: calc(5 * var(--u));
+  right: calc(5 * var(--u));
+}
+#hud[data-phase='attract'] .prompt .card {
+  padding: calc(3 * var(--u)) calc(5 * var(--u));
+}
+#hud[data-phase='attract'] .prompt .en {
+  font-size: calc(6.6 * var(--u));
+}
+#hud[data-phase='attract'] .prompt .es {
+  font-size: calc(4.6 * var(--u));
+}
+
+#hud .feet {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  display: none;
+  gap: calc(7 * var(--u));
+}
+#hud[data-phase='attract'] .feet {
+  display: flex;
+}
+#hud .foot {
+  width: calc(11 * var(--u));
+  animation: hud-step 1.6s ease-in-out infinite;
+}
+#hud .foot.right {
+  animation-delay: 0.8s;
+}
+#hud .foot svg {
+  display: block;
+  width: 100%;
+  fill: var(--yellow);
+  stroke: #fff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(255, 210, 31, 0.9));
+}
+
+#hud .trace {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(5 * var(--u));
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 65%, #fff);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+}
+#hud .trace .node {
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+#hud .trace.bottom {
+  bottom: calc(5.5 * var(--u));
+}
+#hud[data-phase='attract'] .trace,
+#hud[data-phase='attract'] .score,
+#hud[data-phase='attract'] .badge {
+  opacity: 0;
+}
+
+#hud .score {
+  position: absolute;
+  left: calc(3 * var(--u));
+  bottom: calc(1.6 * var(--u));
+  display: flex;
+  gap: calc(0.7 * var(--u));
+  padding: calc(1 * var(--u)) calc(1.6 * var(--u));
+  background: rgba(8, 10, 24, 0.66);
+  border-radius: calc(5 * var(--u));
+  transition: opacity 0.4s;
+}
+#hud .pip {
+  width: calc(4.6 * var(--u));
+  height: calc(4.6 * var(--u));
+}
+#hud .pip svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+#hud .pip.on svg {
+  fill: var(--yellow);
+  stroke: #fff;
+  filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(255, 210, 31, 0.95));
+  animation: hud-pip 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+#hud .badge {
+  position: absolute;
+  right: calc(3 * var(--u));
+  bottom: calc(2 * var(--u));
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  transition: opacity 0.4s;
+}
+#hud[data-phase='suitup'] .badge {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+#hud .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+#hud .ring circle {
+  fill: none;
+  stroke-width: 8;
+}
+#hud .ring .track {
+  fill: rgba(8, 10, 24, 0.75);
+  stroke: rgba(255, 255, 255, 0.22);
+}
+#hud .ring .fill {
+  stroke: var(--yellow);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+#hud .badge .icon {
+  position: absolute;
+  inset: 20%;
+}
+#hud .icon svg,
+#hud .orbiter svg {
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+}
+#hud svg .visor {
+  fill: #1d3a6e;
+}
+#hud .badge.busy .icon {
+  animation: hud-breathe 0.9s ease-in-out infinite;
+}
+#hud .badge.full .icon svg {
+  fill: var(--yellow);
+}
+
+#hud .status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--u));
+  padding: calc(8 * var(--u));
+  background: radial-gradient(circle at 50% 40%, #1b2450, #07080f 75%);
+  text-align: center;
+  font-size: calc(4 * var(--u));
+}
+#hud .status[hidden] {
+  display: none;
+}
+#hud .status p {
+  margin: 0;
+  max-width: 24em;
+  white-space: pre-line;
+}
+#hud .orbiter {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  animation: hud-float 2.4s ease-in-out infinite;
+}
+#hud .status.error {
+  background: radial-gradient(circle at 50% 40%, #4a1a1c, #0d0708 75%);
+}
+#hud .status.error p {
+  color: #ffd9d4;
+}
+#hud .status.error .orbiter {
+  animation: none;
+}
+
+/* Kiosk: prompts drop just under the header so they clear the title block. */
+@media (orientation: portrait) {
+  #hud .prompt {
+    top: calc(21 * var(--u));
+    left: calc(4 * var(--u));
+    right: calc(4 * var(--u));
+  }
+  #hud[data-phase='attract'] .prompt {
+    top: 32%;
+  }
+  #hud .score {
+    bottom: calc(3 * var(--u));
+  }
+  #hud .pip {
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+  }
+  #hud .badge {
+    bottom: calc(1.8 * var(--u));
+    width: calc(17 * var(--u));
+    height: calc(17 * var(--u));
+  }
+  #hud[data-phase='suitup'] .badge {
+    width: calc(26 * var(--u));
+    height: calc(26 * var(--u));
+  }
+  #hud .trace.bottom {
+    bottom: calc(12 * var(--u));
+  }
+}
+
+@keyframes hud-pop {
+  from {
+    transform: scale(0.7);
+  }
+}
+@keyframes hud-pip {
+  from {
+    transform: scale(2);
+  }
+}
+@keyframes hud-step {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.65;
+  }
+  30% {
+    transform: translateY(calc(-3 * var(--u))) scale(1.1);
+    opacity: 1;
+  }
+}
+@keyframes hud-breathe {
+  50% {
+    transform: scale(1.12);
+  }
+}
+@keyframes hud-float {
+  50% {
+    transform: translateY(calc(-3 * var(--u))) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud *,
+  #hud .prompt .card.pop,
+  #hud .pip.on svg,
+  #hud .badge.busy .icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}

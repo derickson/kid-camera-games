@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magic Mirror Games</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at 50% 20%, #2a2f6e, #0a0a1c 70%) fixed #0a0a1c; }
+      body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 5vmin;
+        color: #fff; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; user-select: none; text-align: center; }
+      h1 { margin: 0; font-size: 7vmin; }
+      h1 span { display: block; font-size: 4vmin; color: #ffd23a; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 3vmin; padding: 0 3vmin; }
+      .card { box-sizing: border-box; width: 21vw; min-width: 200px; max-width: 360px; display: flex; flex-direction: column; align-items: center;
+        gap: 1vmin; padding: 3vmin 2vmin; border-radius: 4vmin; border: 4px solid rgba(255,255,255,.25); background: var(--bg);
+        color: #fff; text-decoration: none; cursor: pointer; transition: transform .2s, border-color .2s; }
+      .card:hover, .card:focus-visible { transform: translateY(-1.5vmin) scale(1.04); border-color: #ffd23a; outline: none; }
+      .card svg { width: 70%; max-height: 24vh; }
+      .card b { font-size: max(18px, 3.4vmin); }
+      .card i { font-style: normal; font-size: max(14px, 2.5vmin); color: #ffe57a; }
+      .card small { font-size: max(13px, 2vmin); opacity: .85; }
+      @media (orientation: portrait) { .card { width: 40vw; min-width: 0; } .card svg { max-height: 13vh; } }
+    </style>
+  </head>
+  <body>
+    <h1>Pick a game<span>Elige un juego</span></h1>
+    <nav>
+      <a class="card" href="/space.html" data-key="1" style="--bg:#c2481f">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="36" r="26" fill="#fff"/><rect x="44" y="24" width="32" height="24" rx="12" fill="#1d3a6e"/><rect x="34" y="60" width="52" height="40" rx="16" fill="#fff"/><path d="M38 68L16 92M82 68l22-30M48 96v18M72 96v18" stroke="#fff" stroke-width="14" stroke-linecap="round"/><rect x="50" y="70" width="20" height="14" rx="4" fill="#e8492b"/></svg>
+        <b>Space Suit</b><i>Traje Espacial</i><small>Move your whole body</small>
+      </a>
+      <a class="card" href="/monster.html" data-key="2" style="--bg:#6c2f86">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 34L22 6l30 18zM84 34L98 6 68 24z" fill="#fff1c9"/><path d="M30 80Q4 84 12 108M90 80q26 4 18 28M48 94q-6 16-20 18M72 94q6 16 20 18" stroke="#4fc436" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="40" fill="#6fdc4a"/><circle cx="46" cy="46" r="11" fill="#fff"/><circle cx="74" cy="46" r="11" fill="#fff"/><circle cx="48" cy="48" r="5" fill="#1d0b2e"/><circle cx="72" cy="48" r="5" fill="#1d0b2e"/><ellipse cx="60" cy="76" rx="22" ry="15" fill="#4a0b33"/><path d="M45 65l6 9 5-12zM64 62l5 12 6-9z" fill="#fff"/></svg>
+        <b>Candy Monster</b><i>Monstruo Goloso</i><small>Make faces</small>
+      </a>
+      <a class="card" href="/dino.html" data-key="3" style="--bg:#1f7fa8">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 82Q8 80 4 96q14-2 30 2z" fill="#3fbf9f"/><path d="M52 92v20M74 92v20M36 90v22" stroke="#279079" stroke-width="11" stroke-linecap="round"/><ellipse cx="52" cy="84" rx="32" ry="20" fill="#3fbf9f"/><path d="M70 82Q96 70 88 26" stroke="#3fbf9f" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="95" cy="22" rx="18" ry="12" fill="#3fbf9f"/><circle cx="94" cy="18" r="4" fill="#10243a"/><circle cx="54" cy="18" r="13" fill="#e8333c"/><path d="M55 6q8-8 14-2" stroke="#2f7d3a" stroke-width="5" fill="none"/></svg>
+        <b>Brontosaurus</b><i>Brontosaurio</i><small>Your arm is the neck</small>
+      </a>
+      <a class="card" href="/trex.html" data-key="4" style="--bg:#2f6b34">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 96l-8 18M82 96l8 18" stroke="#4d8426" stroke-width="14" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="26" ry="22" fill="#77b83c"/><path d="M36 84l-12 10M84 84l12 10" stroke="#77b83c" stroke-width="7" stroke-linecap="round"/><ellipse cx="60" cy="44" rx="42" ry="30" fill="#77b83c"/><ellipse cx="60" cy="62" rx="38" ry="18" fill="#8ac94c"/><circle cx="38" cy="32" r="11" fill="#fff"/><circle cx="82" cy="32" r="11" fill="#fff"/><circle cx="40" cy="34" r="5" fill="#18240f"/><circle cx="80" cy="34" r="5" fill="#18240f"/><path d="M30 68l7 14 7-10 8 13 8-12 8 12 8-13 7 10 7-14z" fill="#fffbe8"/></svg>
+        <b>T-Rex Munch</b><i>T-Rex Glotón</i><small>Move your head</small>
+      </a>
+    </nav>
+    <script>
+      const cards = [...document.querySelectorAll('.card')];
+      // Keep ?demo (no camera) when choosing a game.
+      for (const c of cards) c.href += location.search;
+      addEventListener('keydown', (e) => cards.find((c) => c.dataset.key === e.key)?.click());
+    </script>
+  </body>
+</html>

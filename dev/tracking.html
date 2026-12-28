@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" /><title>Tracking test</title>
+<style>body{margin:0;background:#123;color:#fff;font:18px system-ui;display:flex;gap:16px;padding:16px;flex-wrap:wrap}canvas{background:#345;border-radius:8px}pre{font-size:18px}</style>
+<canvas id="body" width="640" height="720"></canvas><div><div id="face"></div><pre id="info">Loading…</pre></div>
+<script type="module">
+import { createCameraSource } from '/src/tracking/index.ts';
+const info = document.querySelector('#info'), c = document.querySelector('#body'), g = c.getContext('2d');
+const bones = ['shoulderL shoulderR','shoulderL elbowL','elbowL wristL','wristL handL','shoulderR elbowR','elbowR wristR','wristR handR','shoulderL hipL','shoulderR hipR','hipL hipR','hipL kneeL','kneeL ankleL','ankleL toeL','hipR kneeR','kneeR ankleR','ankleR toeR'].map(b => b.split(' '));
+const src = createCameraSource();
+try {
+  await src.start();
+  let shown = false, last = performance.now(), fps = 60;
+  const tick = (now) => {
+    const f = src.update(now), d = src.debug();
+    fps += (1000 / Math.max(1, now - last) - fps) * 0.05; last = now;
+    if (!shown) { document.querySelector('#face').append(f.face.canvas); shown = true; }
+    const X = (j) => 320 + f.screenX * 100 + j.pos.x * 300, Y = (j) => 370 - (j.pos.y + f.lift) * 300;
+    g.clearRect(0, 0, 640, 720); g.lineWidth = 10; g.lineCap = 'round';
+    if (f.present) {
+      for (const [a, b] of bones) { const p = f.joints[a], q = f.joints[b];
+        g.globalAlpha = Math.min(p.confidence, q.confidence) < 0.5 ? 0.2 : 1;
+        g.strokeStyle = a.endsWith('L') ? '#fc4' : '#4cf';
+        g.beginPath(); g.moveTo(X(p), Y(p)); g.lineTo(X(q), Y(q)); g.stroke(); }
+      g.globalAlpha = 1; g.beginPath(); g.arc(X(f.joints.head), Y(f.joints.head), 30, 0, 7); g.stroke();
+    }
+    info.textContent = `person ${f.present}\nface   ${d.faceFound}\nlift   ${f.lift.toFixed(2)} m\nside   ${f.screenX.toFixed(2)}\npose   ${d.poseMs.toFixed(0)} ms\nface   ${d.faceMs.toFixed(0)} ms\nfps    ${fps.toFixed(0)}`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+} catch (e) { info.textContent = e.message; }
+</script>
